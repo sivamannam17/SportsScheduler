@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff7f50 0%, #ff6347 100%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .login-container {
+      max-width: 400px;
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .btn-primary {
+      background-color: #ff6347;
+      border-color: #ff6347;
+    }
+    .btn-primary:hover {
+      background-color: #e5533d;
+      border-color: #e5533d;
+    }
+    .text-primary {
+      color: #ff6347;
+    }
+    .text-primary:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <form action="/login" method="POST">
+      <h1 class="text-center mb-4 fw-bold text-primary">Login</h1>
+      
+      <!-- Email Field -->
+      <div class="mb-3">
+        <label for="email" class="form-label fw-semibold">Email Address:</label>
+        <input 
+          type="email" 
+          name="email" 
+          id="email" 
+          required 
+          placeholder="Enter your email address" 
+          autocomplete="off" 
+          class="form-control">
+      </div>
+      
+      <!-- Password Field -->
+      <div class="mb-3">
+        <label for="password" class="form-label fw-semibold">Password:</label>
+        <input 
+          type="password" 
+          name="password" 
+          id="password" 
+          required 
+          placeholder="Enter your password" 
+          autocomplete="new-password" 
+          class="form-control">
+      </div>
+      
+      <!-- Login Button -->
+      <button type="submit" class="btn btn-primary w-100 fw-semibold">Login</button>
+      
+      <!-- Registration Link -->
+      <p class="text-center mt-3">
+        Don't have an account? 
+        <a href="/register" class="text-decoration-none text-primary fw-bold">Register</a>
+      </p>
+    </form>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

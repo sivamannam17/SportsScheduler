@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Player Dashboard</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #f0f8ff;
+      font-family: 'Arial', sans-serif;
+    }
+    .header-bg {
+      background: linear-gradient(135deg, #ff7f50, #ff6347);
+      color: white;
+      padding: 1.5rem 1rem;
+    }
+    .card {
+      background: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+    }
+    .button-primary {
+      background: #ff6347;
+      color: white;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.25rem;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .button-primary:hover {
+      background: #e5533d;
+    }
+    .main-section {
+      background: #f4f4f9;
+      padding: 1.5rem;
+      border-radius: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .sport-card {
+      width: 280px;
+      height: 280px;
+      transition: transform 0.2s;
+    }
+    .sport-card:hover {
+      transform: scale(1.05);
+    }
+    .btn-secondary {
+      background-color: #868e96;
+      border-color: #868e96;
+    }
+    .btn-secondary:hover {
+      background-color: #737d86;
+      border-color: #737d86;
+    }
+    .text-white {
+      color: white;
+    }
+  </style>
+</head>
+<body class="bg-light">
+  <header class="header-bg text-white">
+    <div class="container d-flex justify-content-between align-items-center">
+      <h1 class="fs-1 fw-bold">Player Dashboard</h1>
+      <div class="text-center">
+        <p class="h3">Welcome, <%= user.name %></p>
+      </div>
+      <nav class="d-flex gap-4">
+        <a href="/home" class="text-white text-decoration-none">Home</a>
+        <a href="#sportsSection" class="text-white text-decoration-none">Sports</a>
+        <a href="#sessionsCreatedSection" class="text-white text-decoration-none">Sessions</a>
+        <a href="/logout" class="text-white text-decoration-none">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container mt-5">
+    <section id="sportsSection" class="main-section mb-5">
+      <header class="mb-4">
+        <h2 class="fs-3 fw-bold text-dark">Sports</h2>
+      </header>
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <% sports.forEach(sport => { %>
+          <div class="col">
+            <div class="sport-card p-4 shadow-lg bg-white rounded position-relative" data-sport-id="<%= sport.id %>">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="fs-5 fw-semibold text-dark"><%= sport.name %></h3>
+              </div>
+              <button onclick="toggleCreateSessionForm('<%= sport.id %>', '<%= sport.name %>')" class="button-primary w-100">Create Session</button>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+
+    <section id="createSessionsSection" class="main-section mb-5">
+      <header class="mb-4">
+        <h2 class="fs-3 fw-bold text-dark">Create Sessions</h2>
+      </header>
+      <% sports.forEach(sport => { %>
+        <div id="createSessionSection<%= sport.id %>" class="create-session-section d-none mb-4">
+          <div class="card shadow-lg bg-white rounded">
+            <div class="card-body">
+              <h5 class="card-title">Create Session for <%= sport.name %></h5>
+              <form id="createSessionForm<%= sport.id %>" action="/create-session" method="POST">
+                <input type="hidden" name="sport_id" value="<%= sport.id %>">
+                <div class="mb-3">
+                  <label for="team1_<%= sport.id %>" class="form-label">Team 1:</label>
+                  <input type="text" name="team1" id="team1_<%= sport.id %>" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                  <label for="team2_<%= sport.id %>" class="form-label">Team 2:</label>
+                  <input type="text" name="team2" id="team2_<%= sport.id %>" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                  <label for="date_<%= sport.id %>" class="form-label">Date:</label>
+                  <input type="date" name="date" id="date_<%= sport.id %>" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                  <label for="venue_<%= sport.id %>" class="form-label">Venue:</label>
+                  <input type="text" name="venue" id="venue_<%= sport.id %>" class="form-control" required>
+                </div>
+                <button type="submit" class="button-primary w-100">Create Session</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </section>
+
+    <section id="userSessionsSection" class="main-section">
+      <header class="mb-4">
+        <h2 class="fs-3 fw-bold text-dark">Sessions Created by You</h2>
+      </header>
+      <% userSessions.forEach(session => { %>
+        <div class="card shadow-lg bg-white rounded mb-4">
+          <div class="card-body">
+            <h5 class="card-title"><%= session.sport_name %></h5>
+            <p><strong>Teams:</strong> <%= session.team1 %> vs <%= session.team2 %></p>
+            <p><strong>Date:</strong> <%= session.date %></p>
+            <p><strong>Venue:</strong> <%= session.venue %></p>
+            <p><strong>Created by:</strong> <%= session.creator_name || 'Unknown' %></p>
+          </div>
+        </div>
+      <% }) %>
+    </section>
+
+    <section id="allSessionsSection" class="main-section">
+      <header class="mb-4">
+        <h2 class="fs-3 fw-bold text-dark">All Sessions</h2>
+      </header>
+      <% sessions.forEach(session => { %>
+        <div class="card shadow-lg bg-white rounded mb-4">
+          <div class="card-body">
+            <h5 class="card-title"><%= session.sport_name %></h5>
+            <p><strong>Teams:</strong> <%= session.team1 %> vs <%= session.team2 %></p>
+            <p><strong>Date:</strong> <%= session.date %></p>
+            <p><strong>Venue:</strong> <%= session.venue %></p>
+            <p><strong>Created by:</strong> <%= session.creator_name || 'Unknown' %></p>
+          </div>
+        </div>
+      <% }) %>
+    </section>
+  </div>
+
+  <script>
+    function toggleCreateSessionForm(sportId, sportName) {
+      const formSection = document.getElementById('createSessionSection' + sportId);
+      formSection.classList.toggle('d-none');
+    }
+  </script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

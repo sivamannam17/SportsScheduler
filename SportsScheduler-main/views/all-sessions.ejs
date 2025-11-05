@@ -1,0 +1,163 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Sessions</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f0f8ff;
+      font-family: 'Arial', sans-serif;
+    }
+    .header {
+      background: linear-gradient(135deg, #ff7f50, #ff6347);
+      color: white;
+      padding: 1rem 0;
+    }
+    .header h1 {
+      margin: 0;
+    }
+    .edit-session-form {
+      display: none;
+    }
+    .btn-primary {
+      background-color: #ff6347;
+      border-color: #ff6347;
+    }
+    .btn-primary:hover {
+      background-color: #e5533d;
+      border-color: #e5533d;
+    }
+    .btn-outline-primary {
+      color: #ff6347;
+      border-color: #ff6347;
+    }
+    .btn-outline-primary:hover {
+      color: white;
+      background-color: #ff6347;
+      border-color: #ff6347;
+    }
+    .btn-outline-danger {
+      color: #e63946;
+      border-color: #e63946;
+    }
+    .btn-outline-danger:hover {
+      color: white;
+      background-color: #e63946;
+      border-color: #e63946;
+    }
+    .bg-white {
+      background-color: #ffffff;
+    }
+    .rounded {
+      border-radius: 0.5rem;
+    }
+    .shadow-sm {
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container d-flex justify-content-between align-items-center">
+      <h1 class="h3 mb-0">All Sessions</h1>
+      <div>
+        <span class="me-3">Welcome, <%= user.name %></span>
+        <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container mt-4">
+    <!-- Create Session Section -->
+    <section class="bg-white p-4 rounded shadow-sm mb-4">
+      <h2 class="h5 mb-3">Create Session</h2>
+      <form action="/create-session" method="POST">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label for="sport_id" class="form-label">Sport</label>
+            <select name="sport_id" id="sport_id" class="form-select" required>
+              <% sports.forEach(sport => { %>
+              <option value="<%= sport.id %>"><%= sport.name %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="team1" class="form-label">Team 1</label>
+            <input type="text" name="team1" id="team1" class="form-control" required>
+          </div>
+          <div class="col-md-4">
+            <label for="team2" class="form-label">Team 2</label>
+            <input type="text" name="team2" id="team2" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label for="date" class="form-label">Date</label>
+            <input type="date" name="date" id="date" class="form-control" required>
+          </div>
+          <div class="col-md-6">
+            <label for="venue" class="form-label">Venue</label>
+            <input type="text" name="venue" id="venue" class="form-control" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary mt-3">Create Session</button>
+      </form>
+    </section>
+
+    <!-- All Sessions Section -->
+    <section class="bg-white p-4 rounded shadow-sm">
+      <h2 class="h5 mb-3">All Sessions</h2>
+      <ul class="list-group">
+        <% sessions.forEach(session => { %>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <h5 class="mb-1"><%= session.sport_name %></h5>
+            <p class="mb-1">Teams: <%= session.team1 %> vs <%= session.team2 %></p>
+            <p class="mb-1">Date: <%= session.date %></p>
+            <p class="mb-1">Venue: <%= session.venue %></p>
+            <p class="text-muted small">Created by: <%= session.creator_name %></p>
+          </div>
+          <div class="text-end">
+            <button class="btn btn-sm btn-outline-primary" onclick="toggleEditForm('<%= session.id %>')">Edit</button>
+            <form action="/delete-session/<%= session.id %>" method="POST" class="d-inline">
+              <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+            </form>
+          </div>
+        </li>
+        <!-- Edit Form -->
+        <form id="edit-form-<%= session.id %>" class="edit-session-form mt-3" action="/edit-session/<%= session.id %>" method="POST">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <label for="team1" class="form-label">Team 1</label>
+              <input type="text" name="team1" value="<%= session.team1 %>" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+              <label for="team2" class="form-label">Team 2</label>
+              <input type="text" name="team2" value="<%= session.team2 %>" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+              <label for="date" class="form-label">Date</label>
+              <input type="date" name="date" value="<%= session.date %>" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label for="venue" class="form-label">Venue</label>
+              <input type="text" name="venue" value="<%= session.venue %>" class="form-control" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-success mt-3">Save Changes</button>
+        </form>
+        <% }) %>
+      </ul>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function toggleEditForm(sessionId) {
+      const form = document.getElementById(`edit-form-${sessionId}`);
+      form.classList.toggle('d-none');
+    }
+  </script>
+</body>
+</html>
